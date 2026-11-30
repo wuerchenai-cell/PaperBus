@@ -1,0 +1,1 @@
+declare const dagre:{graphlib:{Graph:new(options?:{multigraph?:boolean})=>{setGraph(value:Record<string,unknown>):void;setDefaultEdgeLabel(factory:()=>object):void;setNode(id:string,value:{width:number;height:number}):void;setEdge(from:string,to:string,label:object,name?:string):void;node(id:string):{x:number;y:number}}};layout(graph:unknown):void};export default dagre;

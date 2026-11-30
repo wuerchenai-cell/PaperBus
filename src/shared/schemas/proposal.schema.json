@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paperbus.local/schemas/proposal.schema.json",
+  "title": "PaperBus Agent Proposal Contract v1.0",
+  "description": "Production proposal contract. Extends the handoff agent-proposal-v1 schema; v1.0 fixtures stay valid. Proposals never write directly: they are validated, previewed and reviewed first. Only create_insight and append_note are allowed, always as ai_candidate + unreviewed. Unknown operations, extra script fields and self-declared verification are rejected structurally.",
+  "$comment": "contract_version=1.0; compatible_with=[1.0]; origin=handoff/schemas/agent-proposal-v1.schema.json; allowed_ops=[create_insight,append_note]; auto_apply=false",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "task_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+    "idempotency_key": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+    "base_revision": { "type": "integer", "minimum": 1 },
+    "preview_only": { "const": true },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "paper_version_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+          "uniqueItems": true,
+          "maxItems": 200,
+          "minItems": 1
+        },
+        "target_note_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+          "uniqueItems": true,
+          "maxItems": 200
+        }
+      },
+      "required": ["paper_version_ids", "target_note_ids"],
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "op": { "const": "create_insight" },
+              "entity_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "body_markdown": { "type": "string", "minLength": 1, "maxLength": 50000 },
+              "source_kind": { "const": "ai_candidate" },
+              "verification": { "const": "unreviewed" },
+              "evidence_ids": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+                "uniqueItems": true,
+                "maxItems": 200,
+                "minItems": 1
+              }
+            },
+            "required": ["op", "entity_id", "body_markdown", "source_kind", "verification", "evidence_ids"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": { "const": "append_note" },
+              "note_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "base_revision": { "type": "integer", "minimum": 1 },
+              "body_markdown": { "type": "string", "minLength": 1, "maxLength": 50000 },
+              "source_kind": { "const": "ai_candidate" },
+              "verification": { "const": "unreviewed" },
+              "evidence_ids": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+                "uniqueItems": true,
+                "maxItems": 200,
+                "minItems": 1
+              }
+            },
+            "required": ["op", "note_id", "base_revision", "body_markdown", "source_kind", "verification", "evidence_ids"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 50
+    }
+  },
+  "required": ["schema_version", "task_id", "idempotency_key", "scope", "operations"],
+  "additionalProperties": false
+}

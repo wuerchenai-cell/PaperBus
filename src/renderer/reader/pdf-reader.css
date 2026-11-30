@@ -1,0 +1,143 @@
+/* UI-04 PdfReader Enterprise Styling with --pb-* tokens and Original-Color Protection */
+.pdf-reader-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--pb-bg, #f8fafc);
+  color: var(--pb-text, #0f172a);
+  font-family: var(--pb-font-ui, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif);
+}
+
+.pdf-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 var(--pb-space-3, 12px);
+  background-color: var(--pb-surface, #ffffff);
+  border-bottom: 1px solid var(--pb-border, #dce3ed);
+  font-size: 13px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.pdf-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-2, 8px);
+}
+
+.pdf-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 32px;
+  flex-shrink: 0;
+  padding: 0 var(--pb-space-2, 8px);
+  border: 1px solid var(--pb-border, #dce3ed);
+  border-radius: var(--pb-radius-sm, 6px);
+  background-color: var(--pb-surface, #ffffff);
+  color: var(--pb-text-secondary, #334155);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.pdf-toolbar-btn:hover:not(:disabled) {
+  background-color: var(--pb-surface-hover, #eff6ff);
+  border-color: var(--pb-primary, #1d4ed8);
+  color: var(--pb-primary, #1d4ed8);
+}
+
+.pdf-toolbar-btn:active:not(:disabled) {
+  background-color: var(--pb-surface-active, #dbeafe);
+}
+
+.pdf-toolbar-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pdf-page-indicator,
+.pdf-zoom-indicator {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pb-text-muted, #475569);
+  user-select: none;
+  min-width: 80px;
+  text-align: center;
+}
+
+.pdf-status-banner {
+  padding: 6px var(--pb-space-3, 12px);
+  background-color: var(--pb-error-bg, #fef2f2);
+  color: var(--pb-error, #991b1b);
+  font-size: 12px;
+  border-bottom: 1px solid var(--pb-border, #fecaca);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pdf-canvas-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--pb-space-4, 16px);
+  box-sizing: border-box;
+  background-color: #525659;
+}
+
+[data-pb-theme="dark"] .pdf-canvas-container {
+  background-color: #1e293b;
+}
+
+/* 核心原则：PDF 论文原文画布坚决保持纯白底色，绝对不使用 CSS 反转，保护生物/医学原彩图表 */
+.pdf-page-canvas {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background-color: #ffffff !important;
+  filter: none !important;
+  display: block;
+}
+
+.pdf-reader-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  color: var(--pb-text-muted, #64748b);
+  font-size: 14px;
+  background-color: var(--pb-bg, #f8fafc);
+  padding: var(--pb-space-6, 24px);
+}
+
+.pdf-empty-card {
+  max-width: 420px;
+  padding: var(--pb-space-6, 24px);
+  border: 1px dashed var(--pb-border, #cbd5e1);
+  border-radius: var(--pb-radius, 10px);
+  background-color: var(--pb-surface, #ffffff);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.pdf-loading-spinner {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-2, 8px);
+  color: var(--pb-text-muted, #64748b);
+  font-size: 13px;
+  padding: var(--pb-space-4, 16px);
+}

@@ -1,0 +1,6 @@
+import type {NoteOrigin} from '../../domain/notes/candidate-origin';import type {VersionedBody} from '../../shared/workspace';import './note-origin.css';
+export function NoteOriginBar({origin,body}:{origin?:NoteOrigin;body:VersionedBody}){
+ let candidates=0,formulas=0;const refs=new Set<string>();function walk(n:any,depth=0){if(!n||typeof n!=='object'||depth>64)return;if(n.attributes?.source_kind==='ai_candidate')candidates++;if(n.node_type==='formula'&&n.attributes?.recognition_verification==='unreviewed')formulas++;if(n.node_type==='evidence_ref'&&typeof n.evidence_id==='string')refs.add(n.evidence_id);if(Array.isArray(n.children))for(const c of n.children)walk(c,depth+1);}walk(body.root);
+ const source:NoteOrigin=origin??{kind:'user',label:'个人笔记',detail:'个人记录并不等于已经核验的论文结论。',eligibleForSearch:true};
+ return <div className={'pb-note-origin pb-note-origin--'+source.kind} aria-label="笔记来源"><span title={source.detail}>{source.label}</span>{source.model&&<span title="按带回时的声明记录，不根据网站猜测">模型：{source.model==='unknown'?'未声明':source.model}</span>}{refs.size>0&&<span title="可回跳原文；不表示整篇笔记已获原文证实">原文引用 {refs.size}</span>}{candidates>0&&<span>未核验 AI 片段 {candidates}</span>}{formulas>0&&<span>待核对识别公式 {formulas}</span>}</div>;
+}

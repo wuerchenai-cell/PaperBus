@@ -1,0 +1,116 @@
+{
+  "format": "paperbus-reading",
+  "version": 1,
+  "bundleId": "fixture_single_complete",
+  "bundleRevision": 1,
+  "title": "合成格式：single-complete",
+  "mode": "single",
+  "papers": [
+    {
+      "key": "paper_a",
+      "title": "合成输入 paper_a",
+      "original": "paper_a.txt"
+    }
+  ],
+  "artifacts": [
+    {
+      "key": "skim_a",
+      "role": "skim",
+      "title": "合成格式演示 skim",
+      "paperKeys": [
+        "paper_a"
+      ],
+      "status": "provided",
+      "format": "markdown",
+      "file": "skim.md",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "deep_a",
+      "role": "deep",
+      "title": "合成格式演示 deep",
+      "paperKeys": [
+        "paper_a"
+      ],
+      "status": "provided",
+      "format": "markdown",
+      "file": "deep.md",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "map_a",
+      "role": "map",
+      "title": "合成格式演示 map",
+      "paperKeys": [
+        "paper_a"
+      ],
+      "status": "provided",
+      "format": "graph_json",
+      "file": "map.json",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "html_a",
+      "role": "interactive_html",
+      "title": "合成格式演示 interactive_html",
+      "paperKeys": [
+        "paper_a"
+      ],
+      "status": "provided",
+      "format": "html_single",
+      "file": "explain.html",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "attachment_a",
+      "role": "attachment",
+      "title": "合成附件",
+      "paperKeys": [
+        "paper_a"
+      ],
+      "status": "provided",
+      "format": "binary",
+      "file": "attachment.txt",
+      "sources": []
+    }
+  ],
+  "producer": {
+    "name": "PaperBus 合成格式夹具"
+  }
+}

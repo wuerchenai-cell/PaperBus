@@ -1,0 +1,104 @@
+/* UI-04 LayoutShell Enterprise Styling with --pb-* tokens */
+.layout-shell-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  user-select: auto;
+  background-color: var(--pb-bg, #f8fafc);
+}
+
+.layout-shell-container.is-resizing {
+  user-select: none;
+  cursor: col-resize;
+}
+
+.layout-slot {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-slot-left {
+  flex-shrink: 0;
+}
+
+.layout-slot-right {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.layout-splitter {
+  width: 8px;
+  margin: 0 -2px;
+  height: 100%;
+  background-color: transparent;
+  cursor: col-resize;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  transition: background-color 0.15s ease;
+  outline: none;
+}
+
+.layout-splitter:hover,
+.layout-splitter:focus-visible,
+.layout-splitter.is-active {
+  background-color: rgba(29, 78, 216, 0.12);
+}
+
+.layout-splitter-handle {
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background-color: var(--pb-control-border, #cbd5e1);
+  transition: background-color 0.15s ease, height 0.15s ease;
+}
+
+.layout-splitter:hover .layout-splitter-handle,
+.layout-splitter:focus-visible .layout-splitter-handle,
+.layout-splitter.is-active .layout-splitter-handle {
+  background-color: var(--pb-primary, #1d4ed8);
+  height: 52px;
+}
+
+.layout-toolbar-mini {
+  position: absolute;
+  top: var(--pb-space-2, 8px);
+  right: var(--pb-space-3, 12px);
+  z-index: 30;
+  display: flex;
+  gap: var(--pb-space-1, 4px);
+  background-color: var(--pb-surface, rgba(255, 255, 255, 0.95));
+  padding: 3px 6px;
+  border-radius: var(--pb-radius-sm, 6px);
+  border: 1px solid var(--pb-border, #dce3ed);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.layout-btn-mini {
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border: 1px solid var(--pb-border, #dce3ed);
+  background-color: var(--pb-surface, #ffffff);
+  color: var(--pb-text-secondary, #475569);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.layout-btn-mini:hover {
+  background-color: var(--pb-surface-hover, #eff6ff);
+  border-color: var(--pb-primary, #1d4ed8);
+  color: var(--pb-primary, #1d4ed8);
+}

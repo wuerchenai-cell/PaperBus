@@ -1,0 +1,24 @@
+:root,[data-pb-theme="light"]{
+  color-scheme:light;
+  --pb-bg:#F8FAFC;--pb-surface:#FFFFFF;--pb-surface-raised:#FFFFFF;--pb-surface-hover:#EFF6FF;--pb-surface-active:#DBEAFE;
+  --pb-text:#0F172A;--pb-text-secondary:#334155;--pb-text-muted:#475569;
+  --pb-primary:#1D4ED8;--pb-primary-hover:#1E40AF;--pb-on-primary:#FFFFFF;--pb-focus:#1D4ED8;
+  --pb-border:#DCE3ED;--pb-control-border:#7B8798;
+  --pb-success:#166534;--pb-success-bg:#F0FDF4;--pb-warning:#92400E;--pb-warning-bg:#FEF3C7;--pb-error:#991B1B;--pb-error-bg:#FEF2F2;
+  --pb-tooltip-bg:#0F172A;--pb-tooltip-text:#F8FAFC;
+  --pb-font-ui:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;--pb-font-size:14px;
+  --pb-radius-sm:6px;--pb-radius:10px;--pb-shadow:0 8px 28px #0F172A14;
+  --pb-space-1:4px;--pb-space-2:8px;--pb-space-3:12px;--pb-space-4:16px;--pb-space-6:24px;--pb-space-8:32px;
+  --pb-control-height:34px;--pb-note-font-size:16px;--pb-note-line-height:1.65;--pb-note-max-width:760px;
+  --pb-document-bg:#FFFFFF;--pb-document-text:#0F172A;
+}
+[data-pb-theme="dark"]{
+  color-scheme:dark;
+  --pb-bg:#0F172A;--pb-surface:#162235;--pb-surface-raised:#1E2D43;--pb-surface-hover:#263954;--pb-surface-active:#29466A;
+  --pb-text:#F8FAFC;--pb-text-secondary:#CBD5E1;--pb-text-muted:#B0C0D5;
+  --pb-primary:#93C5FD;--pb-primary-hover:#BFDBFE;--pb-on-primary:#0F172A;--pb-focus:#93C5FD;
+  --pb-border:#334155;--pb-control-border:#7E8EA8;
+  --pb-success:#A7F3D0;--pb-success-bg:#064E3B;--pb-warning:#FDE68A;--pb-warning-bg:#78350F;--pb-error:#FECACA;--pb-error-bg:#7F1D1D;
+  --pb-tooltip-bg:#F8FAFC;--pb-tooltip-text:#0F172A;
+  --pb-document-bg:#162235;--pb-document-text:#F8FAFC;--pb-shadow:0 8px 28px #0005;
+}

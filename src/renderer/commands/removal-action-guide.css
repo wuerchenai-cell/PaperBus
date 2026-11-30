@@ -1,0 +1,13 @@
+.pb-removal-guide { margin: 14px 0; border: 1px solid var(--pb-border, #dce4ee); border-radius: 8px; padding: 10px 12px; }
+.pb-removal-guide > summary { font-weight: 600; cursor: pointer; padding: 3px 0; }
+.pb-removal-guide summary:focus-visible { outline: 2px solid var(--pb-primary, #5277ca); outline-offset: 3px; }
+.pb-removal-guide-list { display: grid; gap: 12px; }
+.pb-removal-guide-list article { border-top: 1px solid var(--pb-border, #dce4ee); padding-top: 10px; min-width: 0; }
+.pb-removal-guide-list h3 { font-size: 15px; margin: 0 0 8px; }
+.pb-removal-guide-list dl { margin: 0; display: grid; gap: 8px; }
+.pb-removal-guide-list dl > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.pb-removal-guide-list dt { font-weight: 600; color: var(--pb-text-secondary, #64748b); }
+.pb-removal-guide-list dd { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+.pb-help-discard { position: sticky; bottom: 0; padding: 12px; background: var(--pb-surface, #fff); border: 1px solid var(--pb-primary, #5277ca); border-radius: 8px; box-shadow: 0 2px 12px #23364b15; }
+.pb-help-discard button { margin: 4px 8px 4px 0; }
+@media (max-width: 560px) { .pb-removal-guide-list dl > div { grid-template-columns: 1fr; gap: 2px; } }

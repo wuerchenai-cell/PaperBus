@@ -1,0 +1,10 @@
+.paper-artifact-shelf{margin:9px 0;padding:9px;border:1px solid #e2e7f2;border-radius:7px;background:#fff}.paper-artifact-shelf>summary{cursor:pointer;font-size:11px;font-weight:600;color:#52689b}.paper-artifact-shelf>summary>span{margin-left:5px;color:#919bb0}.paper-artifact-shelf p,.paper-artifact-shelf>small{font-size:10px;line-height:1.7;color:#7c88a1;overflow-wrap:anywhere}.paper-artifact-shelf>small{display:block}.paper-artifact-source{color:#526589!important;font-weight:600}.paper-artifact-row{display:flex;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #edf0f6}.paper-artifact-row>span{flex:1;min-width:0;font-size:10px;overflow-wrap:anywhere;color:#718099}.paper-artifact-row strong{color:#596fa8;font-size:10px}.paper-artifact-row small{display:block;margin-top:3px;font-size:8px;color:#a0aabc}.research-wb .paper-artifact-shelf button{font:inherit;font-size:10px;padding:4px 6px;border:1px solid #dce3f2;border-radius:4px;background:#f8faff;color:#6478b1;white-space:nowrap}.research-wb .paper-artifact-shelf button:disabled{opacity:.5;cursor:default}.paper-artifact-refresh{margin:7px 0}.paper-artifact-shelf p[role=alert]{color:#947247;background:#fff8e9;padding:6px;border-radius:4px}
+
+/* Normal rows show user-facing titles; IDs remain available in diagnostic states. */
+.paper-artifact-row small{display:none}
+.paper-artifact-shelf{min-width:0;max-width:100%;box-sizing:border-box}
+.paper-artifact-row{min-width:0;max-width:100%}
+.paper-artifact-row>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.paper-artifact-row strong,.paper-artifact-row span{overflow-wrap:anywhere}
+.paper-artifact-row>button,.paper-artifact-row>.html-shelf-row-actions{flex:0 0 auto}
+.paper-artifact-shelf :is(select,input,textarea){min-width:0;max-width:100%;box-sizing:border-box}

@@ -1,0 +1,7 @@
+import{useRef,useState}from'react';
+/** Continuous percentage input; it never changes another viewport or app zoom. */
+export function ContentScaleControl({label,value,min,max,onCommit,disabled=false}:{label:string;value:number;min:number;max:number;onCommit:(value:number)=>void;disabled?:boolean}){
+ const[draft,setDraft]=useState<string|null>(null),cancel=useRef(false),pending=useRef<string|null>(null);pending.current=draft;
+ function commit(){const raw=pending.current;pending.current=null;setDraft(null);if(cancel.current||disabled){cancel.current=false;return;}if(raw===null||!raw.trim())return;const number=Number(raw);if(Number.isFinite(number))onCommit(Math.min(max,Math.max(min,number/100)));}
+ return<label className="pb-content-scale"><span>{label}</span><button type="button" aria-label={'缩小'+label} disabled={disabled||value<=min} onClick={()=>onCommit(Math.max(min,value/1.1))}>−</button><input aria-label={label+'百分比'} inputMode="decimal" value={draft??String(Math.round(value*1000)/10)} disabled={disabled} onFocus={()=>{cancel.current=false;}} onChange={e=>setDraft(e.target.value)} onBlur={commit} onKeyDown={e=>{if(disabled||e.nativeEvent.isComposing||e.keyCode===229)return;if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel.current=true;e.currentTarget.blur();}}}/><span>%</span><button type="button" aria-label={'放大'+label} disabled={disabled||value>=max} onClick={()=>onCommit(Math.min(max,value*1.1))}>＋</button></label>;
+}

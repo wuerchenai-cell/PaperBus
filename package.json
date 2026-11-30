@@ -1,0 +1,62 @@
+{
+  "name": "paperbus",
+  "version": "0.2.7",
+  "private": true,
+  "description": "PaperBus local research workspace",
+  "main": "dist/main/application.js",
+  "scripts": {
+    "typecheck": "tsc -p config/pb002/tsconfig.main.json --noEmit && tsc -p config/pb002/tsconfig.renderer.json --noEmit",
+    "build": "node tools/sync-agent-guide.cjs && tsc -p config/pb002/tsconfig.main.json && vite build --config config/pb002/vite.config.mts",
+    "start": "electron .",
+    "package:windows": "node tools/windows-release.cjs",
+    "test": "vitest run --dir tests",
+    "desktop:windows": "npm run build && node tools/build-windows.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "3.23.8",
+    "pdfjs-dist": "4.10.38",
+    "pdf-lib": "1.17.1",
+    "@tiptap/react": "3.32.0",
+    "@tiptap/core": "3.32.0",
+    "@tiptap/pm": "3.32.0",
+    "@tiptap/starter-kit": "3.32.0",
+    "@tiptap/extension-link": "3.32.0",
+    "@tiptap/extension-image": "3.32.0",
+    "@tiptap/extension-mathematics": "3.32.0",
+    "katex": "0.18.10",
+    "@xyflow/react": "12.12.0",
+    "dockview-react": "8.6.0",
+    "marked": "18.1.1",
+    "sanitize-html": "2.18.1",
+    "mammoth": "1.13.0",
+    "yauzl": "3.4.0",
+    "docx": "9.6.1",
+    "jszip": "3.10.1",
+    "pptxgenjs": "4.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "22.15.30",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "electron": "44.8.0",
+    "typescript": "5.6.3",
+    "vite": "8.3.4",
+    "vitest": "5.0.5",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.8",
+    "jsdom": "26.1.0",
+    "@types/sanitize-html": "2.16.2",
+    "@types/yauzl": "3.4.0",
+    "@electron/packager": "20.3.1"
+  },
+  "paperbusReleaseRepository": "wuerchenai-cell/PaperBus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuerchenai-cell/PaperBus.git"
+  },
+  "license": "Apache-2.0"
+}

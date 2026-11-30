@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paperbus.local/schemas/layout.schema.json",
+  "title": "PaperBus Layout & Coordinate View Contract v1.0",
+  "description": "Production layout contract. Extends the handoff layout-v1 schema; v1.0 fixtures stay valid. Layout owns panels, windows, focus and continuous ratios only - never knowledge bodies. Panel identity is stable and a panel instance may occupy exactly one slot.",
+  "$comment": "contract_version=1.0; compatible_with=[1.0]; origin=handoff/schemas/layout-v1.schema.json; owner=layout_layer",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "workspace_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+    "active_window_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+    "last_committed_ratio": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+    "canvas_node_view_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+      "uniqueItems": true,
+      "maxItems": 500
+    },
+    "panels": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "type": { "const": "reader" },
+              "paper_version_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "mode": { "enum": ["original", "skim", "deep", "canvas"] },
+              "pdf_spread": { "enum": ["single", "facing"] },
+              "pinned": { "type": "boolean" },
+              "scroll_page_index": { "type": "integer", "minimum": 0 },
+              "zoom": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 }
+            },
+            "required": ["id", "type", "paper_version_id", "mode", "pdf_spread"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "type": { "const": "note" },
+              "entity_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "pinned": { "type": "boolean" }
+            },
+            "required": ["id", "type", "entity_id"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "type": { "const": "browser" },
+              "browser_profile_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "pinned": { "type": "boolean" },
+              "last_url": { "type": ["string", "null"], "maxLength": 2000 }
+            },
+            "required": ["id", "type", "browser_profile_id"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "type": { "const": "canvas" },
+              "canvas_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" }
+            },
+            "required": ["id", "type", "canvas_id"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+          "root": { "$ref": "#/$defs/node" },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "integer" },
+              "y": { "type": "integer" },
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 }
+            },
+            "required": ["x", "y", "width", "height"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "root"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 8
+    }
+  },
+  "required": ["schema_version", "workspace_id", "panels", "windows"],
+  "additionalProperties": false,
+  "$defs": {
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "slot" },
+            "panel_ids": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+              "uniqueItems": true,
+              "maxItems": 200,
+              "minItems": 1
+            },
+            "active_panel_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" }
+          },
+          "required": ["kind", "panel_ids", "active_panel_id"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "split" },
+            "axis": { "enum": ["horizontal", "vertical"] },
+            "ratio": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+            "first": { "$ref": "#/$defs/node" },
+            "second": { "$ref": "#/$defs/node" }
+          },
+          "required": ["kind", "axis", "ratio", "first", "second"],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

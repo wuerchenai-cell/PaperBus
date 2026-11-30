@@ -1,0 +1,25 @@
+/* One compact command row; textual mode buttons remain visible as spatial landmarks. */
+.research-wb .wb-commandbar.wb-compact-toolbar{padding:6px 14px;height:auto;min-height:48px;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #e2e7ee;overflow:visible}
+.wb-toolbar-group{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+.research-wb .wb-compact-toolbar .wb-icon-action,.research-wb .wb-compact-toolbar .wb-sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;min-width:36px;padding:0;border:1px solid transparent;border-radius:7px;color:#50637c;background:transparent;cursor:pointer;flex:none;line-height:1}
+.research-wb .wb-compact-toolbar .wb-icon-action:hover,.research-wb .wb-compact-toolbar .wb-sidebar-toggle:hover{background:#edf2f8;border-color:#dce4ef;color:#314e78}
+.research-wb .wb-compact-toolbar .wb-icon-action:focus-visible,.wb-projection-switch button:focus-visible{outline:2px solid #526bc5;outline-offset:2px}
+.research-wb .wb-compact-toolbar .wb-icon-action[aria-expanded=true]{background:#e9eefc;color:#4860b3}
+.research-wb .wb-compact-toolbar .wb-icon-action:disabled{opacity:.45;cursor:wait}
+.wb-projection-switch{display:flex;gap:2px;padding:3px;background:#f0f3f7;border:1px solid #e2e7ee;border-radius:8px;flex:none}
+.research-wb .wb-commandbar .wb-projection-switch>button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;height:30px;min-height:30px;border:0;border-radius:5px;background:transparent;color:#65748a;padding:0 10px;font:inherit;font-size:12px;cursor:pointer}
+.research-wb .wb-commandbar .wb-projection-switch>button[aria-pressed=true]{background:#fff;color:#344d83;box-shadow:0 1px 4px #1734541a;font-weight:600}
+.wb-projection-switch>button:disabled{opacity:.5;cursor:wait}
+.research-wb .wb-compact-toolbar .cw-import{flex:0 1 auto;display:flex;gap:6px;flex-wrap:wrap}
+.research-wb .wb-compact-toolbar .cw-import-controls{gap:4px}
+.research-wb .wb-compact-toolbar .cw-import-formats>summary::marker,.research-wb .wb-compact-toolbar .wb-layout-menu>summary::marker{content:''}
+.research-wb .wb-compact-toolbar summary.wb-icon-action::-webkit-details-marker{display:none}
+.research-wb .wb-compact-toolbar .cw-import-results{font-size:11px}
+.research-wb .wb-compact-toolbar .cw-import-hint{display:none}
+.research-wb .wb-compact-toolbar .wb-command-divider{height:24px;margin:0 1px}
+.research-wb .wb-commandbar.wb-compact-toolbar .reading-package-preview{position:fixed;left:50%;top:min(130px,20vh);transform:translateX(-50%);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 155px);box-sizing:border-box;overscroll-behavior:contain}
+.research-wb .wb-appbar .wb-brand-tag{display:none}
+.research-wb .wb-appbar{min-height:46px;height:46px}
+.research-wb .wb-appbar .wb-project-path{min-width:0;overflow:hidden}
+.research-wb .wb-appbar .wb-appbar-right{min-width:0}
+@media(max-width:780px){.research-wb .wb-compact-toolbar{gap:5px;padding:5px 8px}.wb-projection-switch>button{padding:0 6px}.research-wb .wb-compact-toolbar .wb-command-divider{display:none}.research-wb .wb-appbar .wb-storage{display:none}.research-wb .wb-appbar .wb-logo{flex:none;min-width:0}.research-wb .wb-appbar-right button{font-size:11px;padding:5px}.research-wb .wb-compact-toolbar .wb-command-spacer{display:none}.research-wb .wb-compact-toolbar>.wb-layout-toolbar{margin-left:auto}}

@@ -1,0 +1,5 @@
+.wb-evidence-outline{padding:12px;border:1px solid var(--wb-border,#d8e0ec);border-radius:8px;background:var(--wb-panel,#fff);font-size:13px;line-height:1.5;margin:10px 0}
+.wb-evidence-outline>p{margin:0 0 8px}.wb-evidence-outline ol{padding-left:22px;max-height:240px;overflow:auto;margin:8px 0}
+.wb-evidence-outline li{padding:6px 0;border-bottom:1px solid #e6eaf2}.wb-evidence-outline li>span{display:block;overflow-wrap:anywhere}.wb-evidence-outline small{display:block;color:#526078;white-space:pre-wrap}
+.wb-evidence-outline li>div,.wb-evidence-outline-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wb-evidence-outline li button{min-width:30px;min-height:28px;padding:2px 6px}
+.wb-evidence-outline textarea{width:100%;box-sizing:border-box;resize:vertical}.wb-evidence-outline-select{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:6px}.wb-evidence-outline-select input{width:16px;height:16px;flex-shrink:0}

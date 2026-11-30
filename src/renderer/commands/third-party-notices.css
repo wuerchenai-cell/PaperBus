@@ -1,0 +1,5 @@
+.pb-thirdparty{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--pb-border,#d8e0ee);min-width:0}
+.pb-thirdparty label{display:grid;gap:.35rem;margin:.6rem 0}
+.pb-thirdparty input,.pb-thirdparty select,.pb-thirdparty textarea{box-sizing:border-box;width:100%;max-width:100%;font:inherit}
+.pb-thirdparty textarea{min-height:12rem;max-height:45vh;resize:vertical;white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace}
+.pb-thirdparty small,.pb-thirdparty p{overflow-wrap:anywhere}

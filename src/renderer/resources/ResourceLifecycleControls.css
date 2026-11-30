@@ -1,0 +1,38 @@
+.pb-resource-lifecycle{display:grid;gap:10px;min-width:0;padding-top:11px;border-top:1px solid var(--pb-border,#dce3ed);font:14px/1.6 var(--pb-font-ui,'Segoe UI',sans-serif);color:var(--pb-text,#0f172a)}
+.pb-resource-lifecycle h4,.pb-resource-lifecycle h5{margin:0;font-family:inherit;font-size:14px;font-weight:650;line-height:1.6;color:inherit}
+.pb-resource-lifecycle h5{font-size:14px}
+.pb-resource-lifecycle p{margin:0;overflow-wrap:anywhere}
+.pb-resource-lifecycle strong{font-size:inherit;overflow-wrap:anywhere}
+.pb-resource-lifecycle-caption{font-size:12px;color:var(--pb-text-secondary,#334155)}
+.pb-resource-lifecycle-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pb-resource-lifecycle button{border:1px solid var(--pb-control-border,#7b8798);border-radius:6px;background:var(--pb-surface,#fff);color:var(--pb-text,#0f172a);box-sizing:border-box;min-height:34px;padding:6px 10px;font:inherit;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.pb-resource-lifecycle button:hover:enabled{background:var(--pb-surface-hover,#eff6ff);border-color:var(--pb-control-border,#7b8798)}
+.pb-resource-lifecycle button:disabled{opacity:.48;cursor:default}
+.pb-resource-lifecycle .pb-resource-lifecycle-primary{background:var(--pb-primary,#1d4ed8);border-color:var(--pb-primary,#1d4ed8);color:var(--pb-on-primary,#fff)}
+.pb-resource-lifecycle .pb-resource-lifecycle-primary:hover:enabled{background:var(--pb-primary-hover,#1e40af);border-color:var(--pb-primary-hover,#1e40af)}
+.pb-resource-lifecycle button:focus-visible{outline:2px solid var(--pb-focus,#1d4ed8);outline-offset:2px}
+.pb-resource-lifecycle-preview,.pb-resource-lifecycle-pending,.pb-resource-lifecycle-done{display:grid;gap:9px;min-width:0}
+.pb-resource-lifecycle-intent{padding:8px;border:1px solid var(--pb-border,#dce3ed);border-radius:6px;background:var(--pb-surface-raised,#fff)}
+.pb-resource-lifecycle-coverage{display:grid;gap:7px;padding:9px;border:1px solid var(--pb-border,#dce3ed);border-radius:6px;background:var(--pb-surface-raised,#fff);font-size:12px;min-width:0}
+.pb-resource-lifecycle ul{list-style:none;display:grid;gap:7px;margin:0;padding:0;min-width:0;max-height:220px;overflow:auto}
+.pb-resource-lifecycle li{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.pb-resource-lifecycle-coverage li{color:var(--pb-text-secondary,#334155)}
+.pb-resource-lifecycle-coverage li p{color:var(--pb-warning,#92400e)}
+.pb-resource-lifecycle-blockers,.pb-resource-lifecycle-retained{display:grid;gap:7px;min-width:0}
+.pb-resource-lifecycle-blockers li{padding:8px;border:1px solid var(--pb-border,#dce3ed);border-radius:6px;background:var(--pb-warning-bg,#fef3c7);color:var(--pb-warning,#92400e)}
+.pb-resource-lifecycle-retained li{padding:8px;border:1px solid var(--pb-border,#dce3ed);border-radius:6px;background:var(--pb-surface-raised,#fff)}
+.pb-resource-lifecycle-blockers li span,.pb-resource-lifecycle-retained li span,.pb-resource-lifecycle-retained>p{font-size:12px;color:var(--pb-text-secondary,#334155)}
+.pb-resource-lifecycle-warning{color:var(--pb-warning,#92400e);font-size:12px}
+.pb-resource-lifecycle-error{padding:8px;border:1px solid var(--pb-error,#991b1b);border-radius:6px;background:var(--pb-error-bg,#fef2f2);color:var(--pb-error,#991b1b);font-size:14px}
+.pb-resource-lifecycle-success{color:var(--pb-success,#166534)}
+.pb-resource-lifecycle-pending>button,.pb-resource-lifecycle-done>button{justify-self:start}
+.pb-deletion-recovery{margin:8px 0;padding:10px;border:1px solid var(--pb-border,#c5ccd7);border-radius:8px;min-width:0;font-size:14px;color:var(--pb-text,inherit);background:var(--pb-surface,transparent)}
+.pb-deletion-recovery summary{cursor:pointer;font-weight:600;min-height:32px;display:list-item}
+.pb-deletion-recovery p{margin:8px 0;overflow-wrap:anywhere;line-height:1.55}
+.pb-deletion-recovery ul{display:grid;gap:12px;max-height:360px;overflow:auto;list-style:none;padding:0;margin:10px 0;min-width:0}
+.pb-deletion-recovery li{border-top:1px solid var(--pb-border,#c5ccd7);padding-top:8px;min-width:0;overflow-wrap:anywhere}
+.pb-deletion-recovery button{min-height:32px;max-width:100%;white-space:normal;overflow-wrap:anywhere;font:inherit;cursor:pointer;border:1px solid var(--pb-border,#c5ccd7);background:var(--pb-surface,transparent);color:inherit;border-radius:5px;padding:5px 8px}
+.pb-deletion-recovery button:focus-visible{outline:2px solid var(--wb-accent,var(--pb-primary,#1d4ed8));outline-offset:2px}
+
+.pb-resource-lifecycle summary,.pb-deletion-recovery summary{min-height:32px;cursor:pointer;overflow-wrap:anywhere}
+.pb-resource-lifecycle ul,.pb-deletion-recovery ul{scrollbar-gutter:stable}

@@ -1,0 +1,89 @@
+{
+  "format": "paperbus-reading",
+  "version": 1,
+  "bundleId": "fixture_comparison",
+  "bundleRevision": 1,
+  "title": "合成格式：comparison",
+  "mode": "comparison",
+  "papers": [
+    {
+      "key": "paper_a",
+      "title": "合成输入 paper_a",
+      "original": "paper_a.txt"
+    },
+    {
+      "key": "paper_b",
+      "title": "合成输入 paper_b",
+      "original": "paper_b.txt"
+    }
+  ],
+  "artifacts": [
+    {
+      "key": "comparison_ab",
+      "role": "comparison",
+      "title": "合成格式演示 comparison",
+      "paperKeys": [
+        "paper_a",
+        "paper_b"
+      ],
+      "status": "provided",
+      "format": "markdown",
+      "file": "comparison.md",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        },
+        {
+          "paperKey": "paper_b",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "deep_a",
+      "role": "deep",
+      "title": "未提供deep",
+      "paperKeys": [
+        "paper_a"
+      ],
+      "status": "not_provided",
+      "reason": "合成格式夹具未演示此可选成果，不代表已完成。",
+      "sources": []
+    },
+    {
+      "key": "map_a",
+      "role": "map",
+      "title": "未提供map",
+      "paperKeys": [
+        "paper_a",
+        "paper_b"
+      ],
+      "status": "not_provided",
+      "reason": "合成格式夹具未演示此可选成果，不代表已完成。",
+      "sources": []
+    },
+    {
+      "key": "html_a",
+      "role": "interactive_html",
+      "title": "未提供interactive_html",
+      "paperKeys": [
+        "paper_a"
+      ],
+      "status": "not_provided",
+      "reason": "合成格式夹具未演示此可选成果，不代表已完成。",
+      "sources": []
+    }
+  ],
+  "producer": {
+    "name": "PaperBus 合成格式夹具"
+  }
+}

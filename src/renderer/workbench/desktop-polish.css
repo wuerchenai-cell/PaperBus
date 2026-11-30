@@ -1,0 +1,36 @@
+/* Desktop-only presentation. Tool identities, drag payloads and domain state
+   remain the existing workbench contract. No remote fonts or icon package. */
+.research-wb{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.research-wb :is(button,input,select,textarea){font-family:inherit}
+.research-wb .wb-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0 10px}
+.research-wb .wb-tool{display:flex;flex-direction:row;align-items:center;gap:6px;text-align:left;padding:5px 6px;min-height:38px;border-color:#e8edf5;border-radius:6px;background:#fff;box-shadow:none;min-width:0}
+.research-wb .wb-tool .wb-palette-icon{flex:none;width:24px;height:26px;margin:0;border-radius:5px}
+.research-wb .wb-tool .wb-palette-icon svg{width:18px;height:18px}
+.research-wb .wb-tool strong{font-size:11px;font-weight:600;color:#35445f;line-height:1.4;white-space:nowrap}
+.research-wb .wb-tool small{display:none}
+.research-wb .wb-tool:hover{background:#f3f5fd;border-color:#e3e7f5;box-shadow:none}
+.research-wb .wb-tool:active{background:#ebeffb}
+.research-wb .wb-tool:focus-visible{outline:2px solid #7885d9;outline-offset:1px;background:#f4f6fe}
+.research-wb .wb-panel-section-title{padding-top:16px;padding-bottom:9px;letter-spacing:.15px}
+.research-wb .wb-note-library{padding-top:16px;padding-bottom:10px;gap:7px;border-top:1px solid #edf0f6;margin-top:12px}
+.research-wb .wb-note-library button{font-size:11px;min-height:31px;padding:7px 8px;background:#fff;border-color:#dfe5ef}
+.research-wb .wb-note-library button:hover:not(:disabled){background:#f5f7fd;border-color:#c7d1eb}
+.research-wb .wb-note-library button:disabled{background:#f7f8fb;color:#a1a9b7}
+.research-wb .wb-note-library label{font-size:11px;color:#78879d}
+.research-wb .wb-resource{padding-top:9px;padding-bottom:9px;min-height:49px}
+.research-wb .wb-sidebar-tip{margin-top:16px;background:#f9fafe;border-color:#edf0f7}
+.research-wb :is(.wb-resource,.wb-note-library button,.wb-commandbar button):focus-visible{outline:2px solid #7885d9;outline-offset:2px}
+.wb-operation-feedback{position:absolute;z-index:120;bottom:14px;left:18px;display:flex;align-items:center;gap:14px;max-width:min(630px,calc(100% - 36px));max-height:24vh;overflow:auto;padding:10px 12px 10px 15px;background:#fff;border:1px solid #d9e0ed;border-radius:8px;box-shadow:0 5px 22px #283c5e14;font-size:12px;color:#53647d;line-height:1.6;overflow-wrap:anywhere}
+.wb-operation-feedback>button{flex:none;border:0;background:transparent;color:#7a879e;font-size:18px;line-height:22px;width:26px;height:26px;padding:0;cursor:pointer;border-radius:4px}
+.wb-operation-feedback>button:hover{background:#eef1f8;color:#41516b}.wb-operation-feedback>button:focus-visible{outline:2px solid #7885d9}
+
+.wb-project-package{border-top:1px solid #e8edf5;padding-top:10px;margin-top:6px;color:#6e7e96;font-size:11px;line-height:1.7}.wb-project-package summary{cursor:pointer;color:#596b88;font-weight:500}.wb-project-package p{font-size:10px;margin:7px 0;overflow-wrap:anywhere}.wb-project-package>div{display:flex;flex-wrap:wrap;gap:5px}.research-wb .wb-project-package button{font-size:10px;padding:5px 7px;min-height:28px}.wb-project-package [role=alert]{color:#a35b33}
+
+.wb-first-reading-status{padding:8px 20px;display:flex;align-items:center;gap:12px;background:#eef6f5;color:#325b56;font-size:12px;border-bottom:1px solid #d5e6e1}.wb-first-reading-status[data-state="error"]{background:#fff7e9;color:#86571b}.wb-first-reading-status button{border:1px solid currentColor;border-radius:5px;background:transparent;color:inherit;padding:3px 9px;cursor:pointer}
+
+/* U3: continuous library width; dedicated separator never steals text dragging. */
+.wb-sidebar-resizer{position:relative;flex:0 0 6px;cursor:col-resize;touch-action:none;background:var(--pb-border,#dce3ed);z-index:8}.wb-sidebar-resizer:before{content:"";position:absolute;inset:0 -3px}.wb-sidebar-resizer:hover,.wb-sidebar-resizer:focus-visible{background:var(--pb-primary,#1d4ed8);outline:none}.research-wb .wb-toolbox{min-height:0;overflow:auto}.wb-canvas-host:focus-visible{outline:2px solid var(--pb-focus,#1d4ed8);outline-offset:-2px}.wb-canvas-hint{max-width:calc(100% - 220px);overflow:hidden;text-overflow:ellipsis;left:auto;right:12px;transform:none}.research-wb .wb-commandbar{min-width:0;overflow-x:auto}.research-wb .wb-commandbar>*{flex-shrink:0}
+.wb-canvas-navigation{position:absolute;bottom:12px;left:14px;z-index:9;display:flex;align-items:center;gap:5px;padding:4px 7px;background:var(--pb-surface,#fff);color:var(--pb-text,#273247);border:1px solid var(--pb-border,#dce3ed);border-radius:6px;box-shadow:0 2px 8px #0001}.wb-canvas-navigation button,.wb-canvas-navigation input{font:inherit;min-height:30px;border:1px solid var(--pb-border,#dce3ed);background:var(--pb-surface,#fff);color:inherit;border-radius:4px;padding:3px 7px}.wb-canvas-navigation input{width:55px;text-align:right}.wb-canvas-navigation button:disabled{opacity:.4}.wb-canvas-navigation :focus-visible{outline:2px solid var(--pb-focus,#1d4ed8)}.wb-canvas-hint{bottom:58px;max-width:calc(100% - 30px)}
+
+/* Keep feedback above navigation; only its explicit actions intercept input. */
+.wb-operation-feedback{bottom:64px;pointer-events:none}.wb-operation-feedback>button{pointer-events:auto}.wb-operation-feedback>.wb-feedback-undo{width:auto;min-width:52px;font-size:13px;white-space:nowrap}.wb-sidebar-toggle{display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none;min-height:34px}

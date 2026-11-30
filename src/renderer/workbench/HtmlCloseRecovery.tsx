@@ -1,0 +1,5 @@
+import{useEffect,useRef}from'react';import type{HtmlSavedPositionOffer}from'./ViewCloseCoordinator';
+export function HtmlCloseRecovery({offer,onRetry,onClose,onCancel}:{offer:HtmlSavedPositionOffer;onRetry:()=>void;onClose:()=>void;onCancel:()=>void}){
+ const cancel=useRef<HTMLButtonElement>(null);useEffect(()=>{const before=document.activeElement;cancel.current?.focus();return()=>{if(before instanceof HTMLElement&&before.isConnected)before.focus({preventScroll:true});};},[offer.token]);
+ return<section className="wb-html-close-recovery nodrag nowheel nopan" data-close-view={offer.viewId} role="alertdialog" aria-modal="false" aria-label="HTML关闭位置未确认" onKeyDown={e=>{if(e.key==='Escape'&&!e.nativeEvent.isComposing){e.preventDefault();e.stopPropagation();onCancel();}}}><strong>讲解尚未确认最新阅读位置</strong><p>可以重试，或仅关闭这个窗口并保留已有位置记录。原HTML仍在资料库；页面中未保存的交互状态可能丢失。</p><div><button type="button" onClick={onRetry}>重试正常关闭</button><button type="button" onClick={onClose}>关闭并保留已有位置</button><button ref={cancel} type="button" onClick={onCancel}>继续阅读</button></div><small>此选择只针对当前HTML，不会绕过笔记、导图或其他表单的保存保护。</small></section>;
+}

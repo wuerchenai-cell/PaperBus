@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paperbus.local/schemas/evidence.schema.json",
+  "title": "PaperBus Evidence Anchor Contract v1.0",
+  "description": "Production evidence anchor. Extends the handoff evidence-v1 schema; v1.0 fixtures stay valid. Anchors bind an explicit paper version, the exact asset SHA-256, a zero-based page index, the printed page label, the excerpt context and unrotated-crop top-left normalized rectangles.",
+  "$comment": "contract_version=1.0; compatible_with=[1.0]; origin=handoff/schemas/evidence-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "source_kind": { "const": "direct_excerpt" },
+    "verification": { "enum": ["unreviewed", "source_checked"] },
+    "created_at": { "type": "string", "format": "date-time", "maxLength": 40 },
+    "owner_note_id": { "type": ["string", "null"], "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "paper_version_id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,95}$" },
+        "asset_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "page_index": { "type": "integer", "minimum": 0 },
+        "page_label": { "type": ["string", "null"], "maxLength": 50 },
+        "coordinate_space": { "const": "unrotated_crop_top_left_normalized" },
+        "rectangles": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "number", "minimum": 0, "maximum": 1 },
+              { "type": "number", "minimum": 0, "maximum": 1 },
+              { "type": "number", "minimum": 0, "maximum": 1 },
+              { "type": "number", "minimum": 0, "maximum": 1 }
+            ],
+            "items": false,
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "quote": { "type": "string", "maxLength": 20000 },
+        "prefix": { "type": "string", "maxLength": 1000 },
+        "suffix": { "type": "string", "maxLength": 1000 }
+      },
+      "required": [
+        "paper_version_id",
+        "asset_sha256",
+        "page_index",
+        "page_label",
+        "coordinate_space",
+        "rectangles",
+        "quote",
+        "prefix",
+        "suffix"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "revision",
+    "source_kind",
+    "verification",
+    "anchor"
+  ],
+  "additionalProperties": false
+}

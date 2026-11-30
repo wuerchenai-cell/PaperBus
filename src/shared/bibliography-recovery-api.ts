@@ -1,0 +1,16 @@
+import{z}from'zod';import{IdSchema}from'./workspace';import{BibliographyFieldsSchema,BibliographySaveSchema}from'./bibliography-api';
+const revision=z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER-1);
+export const BibliographyFormSchema=z.object({title:z.string().max(500),authors:z.string().max(40200),year:z.string().max(4),venue:z.string().max(300),doi:z.string().max(200),referenceType:z.string().max(100),volume:z.string().max(100),issue:z.string().max(100),pages:z.string().max(200),publisher:z.string().max(300),publisherPlace:z.string().max(300),url:z.string().max(2000),accessedDate:z.string().max(10),citationKey:z.string().max(100).optional()}).strict();
+export type BibliographyForm=z.infer<typeof BibliographyFormSchema>;
+const RecordSchema=z.object({paperId:IdSchema,paperVersionId:IdSchema,readingSha256:z.string().regex(/^[a-f0-9]{64}$/),revision:revision.refine(n=>n>0),fields:BibliographyFieldsSchema,verification:z.literal('user_recorded_unverified')}).strict();
+export const BibliographyRecoveryIdentitySchema=z.object({writerId:IdSchema,paperId:IdSchema,paperVersionId:IdSchema,readingSha256:z.string().regex(/^[a-f0-9]{64}$/),baseRevision:revision.refine(n=>n>0)}).strict();
+export type BibliographyRecoveryIdentity=z.infer<typeof BibliographyRecoveryIdentitySchema>;
+export const bibliographyRecoveryKey=(i:BibliographyRecoveryIdentity)=>JSON.stringify([i.writerId,i.paperId,i.paperVersionId,i.readingSha256,i.baseRevision]);
+export const BibliographyRecoveryRecordSchema=z.object({identity:BibliographyRecoveryIdentitySchema,base:RecordSchema,draft:BibliographyFormSchema,pending:BibliographySaveSchema.nullable(),submittedDraft:BibliographyFormSchema.optional(),updatedAt:z.string().datetime()}).strict().superRefine((v,c)=>{const i=v.identity,b=v.base;if(i.paperId!==b.paperId||i.paperVersionId!==b.paperVersionId||i.readingSha256!==b.readingSha256||i.baseRevision!==b.revision)c.addIssue({code:z.ZodIssueCode.custom,message:'Bibliography recovery base identity mismatch'});if(v.pending&&(v.pending.paperVersionId!==i.paperVersionId||v.pending.expectedRevision!==i.baseRevision))c.addIssue({code:z.ZodIssueCode.custom,message:'Original bibliography request identity mismatch'});});
+export type BibliographyRecoveryRecord=z.infer<typeof BibliographyRecoveryRecordSchema>;
+export type BibliographyRecoveryEntry={record:BibliographyRecoveryRecord;generation:number};
+export type BibliographyRecoveryMutation={action:'put';record:BibliographyRecoveryRecord;expectedGeneration:number;requestId:string}|{action:'remove';identity:BibliographyRecoveryIdentity;expectedGeneration:number;requestId:string};
+export type BibliographyRecoveryResult={status:'ready'|'saved'|'conflict'|'read_only'|'error';entries:BibliographyRecoveryEntry[];versions:{identity:BibliographyRecoveryIdentity;generation:number}[];persisted:boolean;generation?:number;replayed?:boolean;code?:string;message?:string};
+export interface BibliographyRecoveryApi{loadBibliographyRecovery():Promise<BibliographyRecoveryResult>;commitBibliographyRecovery(request:BibliographyRecoveryMutation):Promise<BibliographyRecoveryResult>}
+
+export type BibliographyRecoveryVersion={identity:BibliographyRecoveryIdentity;generation:number};

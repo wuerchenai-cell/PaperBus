@@ -1,0 +1,11 @@
+import{z}from'zod';import{IdSchema}from'./workspace';
+const text=(max:number)=>z.string().trim().max(max).refine(s=>!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s),'Invalid control character');
+const required=(max:number)=>text(max).refine(s=>s.length>0,'Required');
+const unique=<T>(items:T[])=>new Set(items).size===items.length;
+const revision=z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+export const DossierFieldsSchema=z.object({title:required(300),description:text(2000)}).strict();
+export const ResearchGoalFieldsSchema=z.object({title:required(300),coreQuestion:required(2000),goalStatus:z.enum(['draft','in_progress','converging','completed','paused','archived']),comparisonFields:z.array(required(200)).max(50).refine(unique,'Duplicate field'),completionCriteria:text(2000),dossierIds:z.array(IdSchema).min(1).max(50).refine(unique,'Duplicate dossier')}).strict();
+export const MembershipFieldsSchema=z.object({purpose:text(1000),relevance:text(1000).nullable(),exclusionReason:text(1000).nullable(),membershipState:z.enum(['to_screen','skimmed','deep_read','background','deferred','excluded','evidence_extracted'])}).strict().refine(f=>f.membershipState!=='excluded'||Boolean(f.exclusionReason),'Exclusion reason is required');
+export const SaveDossierSchema=z.object({dossierId:IdSchema.optional(),expectedRevision:revision,requestId:IdSchema,fields:DossierFieldsSchema}).strict().refine(r=>Boolean(r.dossierId)===(r.expectedRevision>0),'Creation and revision disagree');
+export const SaveResearchGoalSchema=z.object({goalId:IdSchema.optional(),expectedRevision:revision,requestId:IdSchema,fields:ResearchGoalFieldsSchema}).strict().refine(r=>Boolean(r.goalId)===(r.expectedRevision>0),'Creation and revision disagree');
+export const SaveMembershipSchema=z.object({membershipId:IdSchema.optional(),dossierId:IdSchema,goalId:IdSchema,paperVersionId:IdSchema,expectedRevision:revision,requestId:IdSchema,fields:MembershipFieldsSchema}).strict().refine(r=>Boolean(r.membershipId)===(r.expectedRevision>0),'Creation and revision disagree');

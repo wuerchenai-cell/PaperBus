@@ -1,0 +1,2 @@
+/** Read-only content may undo a workspace operation; an editor owns its own history. */
+export function workspaceHistoryScope(target:EventTarget|null):boolean{if(!(target instanceof Element))return false;return Boolean(target.closest('.wb-stage,.resource-library'))&&!target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="dialog"],[role="alertdialog"],[role="menu"],iframe,.html-tool,.web-tool-pane');}

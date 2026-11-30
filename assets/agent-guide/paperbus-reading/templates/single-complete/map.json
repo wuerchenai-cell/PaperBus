@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "key": "input",
+      "label": "合成输入",
+      "kind": "concept",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    },
+    {
+      "key": "boundary",
+      "label": "只验证格式",
+      "kind": "finding",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "key": "relation",
+      "source": "input",
+      "target": "boundary",
+      "kind": "related",
+      "reason": "合成输入只用于格式校验，不作科学推断。",
+      "sources": [
+        {
+          "paperKey": "paper_a",
+          "locator": {
+            "kind": "line",
+            "from": 1,
+            "to": 2
+          }
+        }
+      ]
+    }
+  ]
+}

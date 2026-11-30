@@ -1,0 +1,298 @@
+/* 外部 Agent 提案审阅面板 */
+.pb-proposal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  font-size:14px;
+  line-height: 1.55;
+  height: 100%;
+  min-height:0;min-width:0;overflow-wrap:anywhere;
+  overflow: auto;
+  background: var(--pb-surface);
+  color: var(--pb-text);
+}
+
+.pb-proposal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pb-proposal-head h3 {
+  margin: 0 0 4px;
+  font-size:15px;
+}
+
+.pb-proposal-hint {
+  margin: 0;
+  color: var(--pb-text-muted);
+  max-width: 620px;
+}
+
+.pb-proposal-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pb-surface-active);
+  color: var(--pb-primary);
+  font-size:12px;
+  white-space: nowrap;
+}
+
+.pb-proposal-export {
+  border: 1px solid var(--pb-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--pb-bg);
+}
+
+.pb-proposal-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pb-proposal-input {
+  padding: 4px 8px;
+  border: 1px solid var(--pb-border);
+  border-radius: 6px;
+  font-size:12px;
+  background: var(--pb-surface);
+  color: inherit;
+  max-width: 320px;
+}
+
+.pb-proposal-input.grow {
+  flex: 1;
+  max-width: none;
+}
+
+.pb-proposal-scope {
+  color: var(--pb-text-secondary);
+  margin-bottom: 8px;
+}
+
+.pb-proposal-scope em {
+  color: var(--pb-warning);
+  font-style: normal;
+}
+
+.pb-proposal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pb-proposal-btn {
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--pb-border);
+  background: var(--pb-surface);
+  cursor: pointer;
+  font-size:12px;
+  color: inherit;
+}
+
+.pb-proposal-btn.primary {
+  background: var(--pb-primary);
+  border-color: var(--pb-primary);
+  color: var(--pb-on-primary);
+}
+
+.pb-proposal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pb-proposal-limits {
+  margin: 8px 0 0;
+  color: var(--pb-text-muted);
+  font-size:12px;
+}
+
+.pb-proposal-message {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--pb-primary);
+  background: var(--pb-surface-active);
+}
+
+.pb-proposal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pb-proposal-candidates {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.pb-proposal-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--pb-border);
+  background: var(--pb-surface);
+  cursor: pointer;
+  font-size:12px;
+  color: inherit;
+}
+
+.pb-proposal-chip.active {
+  border-color: var(--pb-primary);
+  box-shadow: 0 0 0 1px var(--pb-primary);
+}
+
+.pb-proposal-chip-state {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size:12px;
+  background: var(--pb-bg);
+  color: var(--pb-text-secondary);
+}
+
+.pb-proposal-chip-state.pending {
+  background: var(--pb-warning-bg);
+  color: var(--pb-warning);
+}
+
+.pb-proposal-chip-state.accepted {
+  background: var(--pb-success-bg);
+  color: var(--pb-success);
+}
+
+.pb-proposal-chip-state.rejected {
+  background: var(--pb-error-bg);
+  color: var(--pb-error);
+}
+
+.pb-proposal-detail {
+  border: 1px solid var(--pb-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.pb-proposal-detail-head {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--pb-text-secondary);
+}
+
+.pb-proposal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size:12px;
+}
+
+.pb-proposal-table th,
+.pb-proposal-table td {
+  border-bottom: 1px solid var(--pb-border);
+  padding: 5px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pb-proposal-table th {
+  color: var(--pb-text-muted);
+  font-weight: 600;
+  background: var(--pb-bg);
+}
+
+.pb-proposal-link {
+  border: none;
+  background: none;
+  color: var(--pb-primary);
+  cursor: pointer;
+  padding: 0;
+  font-size:12px;
+  text-decoration: underline;
+}
+
+.pb-proposal-evidence {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--pb-surface-active);
+  color: var(--pb-primary);
+  font-size:12px;
+}
+
+.pb-proposal-warnings {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--pb-warning);
+}
+
+.pb-proposal-decide {
+  border: 1px solid var(--pb-warning);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--pb-warning-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pb-proposal-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size:12px;
+}
+
+.pb-proposal-history {
+  border-top: 1px solid var(--pb-border);
+  padding-top: 10px;
+}
+
+.pb-proposal-history h4 {
+  margin: 0 0 6px;
+  font-size:12px;
+  color: var(--pb-text-secondary);
+}
+
+.pb-proposal-history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pb-proposal-history li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size:12px;
+}
+
+.pb-proposal-history-detail {
+  color: var(--pb-text-muted);
+}
+
+.pb-proposal-empty {
+  margin: 0;
+  color: var(--pb-text-muted);
+  font-size:12px;
+}
+.pb-proposal-scope-select{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:7px;color:var(--pb-text-muted);font-size:12px}
+.pb-proposal-scope-select label{display:flex;align-items:center;gap:8px;max-width:100%;width:100%;overflow-wrap:anywhere;cursor:pointer}
+.pb-proposal-scope-select label>span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb-proposal-format{margin-top:10px;font-size:12px;color:var(--pb-text-secondary)}.pb-proposal-format>summary{display:flex;align-items:center;min-height:34px;cursor:pointer;color:var(--pb-primary)}.pb-proposal-format>summary:focus-visible{outline:2px solid var(--pb-focus);outline-offset:2px}
+.pb-proposal-history-row{display:flex;align-items:center;gap:7px;width:100%;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;flex-wrap:wrap}
+.pb-proposal-history-row:hover{background:var(--pb-surface-hover)}
+
+.pb-proposal-head{flex-wrap:wrap}.pb-proposal-head>div{flex:1 1 180px;min-width:0}.pb-proposal-head .pb-proposal-badge{margin-left:0}.pb-proposal-field{flex-wrap:wrap;min-width:0}.pb-proposal-input{font:inherit;min-height:34px;min-width:0;width:100%;max-width:100%;border-color:var(--pb-control-border)}.pb-proposal-btn,.pb-proposal-chip,.pb-proposal-link,.pb-proposal-history-row{min-height:34px;max-width:100%;font:inherit;white-space:normal;overflow-wrap:anywhere}.pb-proposal-table{table-layout:fixed;overflow-wrap:anywhere}.pb-proposal-scope-select label,.pb-proposal-confirm{min-height:34px;min-width:0;align-items:center}.pb-proposal input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--pb-primary)}.pb-proposal-detail-head,.pb-proposal-confirm{flex-wrap:wrap}.pb-proposal button:focus-visible,.pb-proposal input:focus-visible{outline:2px solid var(--pb-focus);outline-offset:2px}

@@ -1,0 +1,20 @@
+import {checkedExportTarget} from './export-target';
+import {cleanupExportTemporary,verifyExportFile} from './export-file-io';
+import {publishExportFile} from './publish-export-file';
+import{open}from'node:fs/promises';import path from'node:path';import{randomUUID}from'node:crypto';import{VaultStore}from'../store/VaultStore';import{digest,encode}from'../store/storage-io';import type{WorkspaceService}from'../workspace/WorkspaceService';import type{CanvasDocumentStore}from'../workspace/CanvasDocumentStore';import{ComparisonExportSchema,type ComparisonExportResult}from'../../shared/comparison-export-api';import{assertJson}from'../../shared/workspace';import{comparisonToMarkdown}from'../../domain/compare/comparison-markdown';
+type Source=Pick<WorkspaceService,'snapshot'|'listEvidence'>;type Canvas=Pick<CanvasDocumentStore,'load'>;
+export class ComparisonExportService{
+ private busy=false;private constructor(private readonly vault:VaultStore,private readonly source:Source,private readonly canvas:Canvas){}
+ static async open(root:string,source:Source,canvas:Canvas){return new ComparisonExportService(await VaultStore.open(root),source,canvas);}
+ private capture(request:{viewId:string;expectedCanvasRevision:number}){return this.vault.withWriter(async()=>{const loaded=await this.canvas.load();if(loaded.status!=='ready'||!loaded.persisted||!loaded.document)throw Error('COMPARISON_LAYOUT_UNAVAILABLE');if(loaded.document.revision!==request.expectedCanvasRevision)throw Error('COMPARISON_LAYOUT_CHANGED');const owner=loaded.document.view_instances.find(v=>v.view_id===request.viewId);if(!owner||owner.tool_type!=='compare')throw Error('COMPARISON_VIEW_UNAVAILABLE');const snapshot=await this.source.snapshot();if(snapshot.recovered)throw Error('COMPARISON_RECOVERED_READ_ONLY');const evidence=await this.source.listEvidence();return{owner,snapshot,evidence,canvasRevision:loaded.document.revision};});}
+ async export(raw:unknown,choose:(info:{viewId:string;canvasRevision:number;storeRevision:number})=>Promise<string|null>):Promise<ComparisonExportResult>{
+  if(this.busy)return{status:'error',code:'COMPARISON_EXPORT_BUSY',message:'已有比较材料另存窗口，请先完成或取消。'};this.busy=true;let temporary='';
+  try{assertJson(raw);const request=ComparisonExportSchema.parse(raw),captured=await this.capture(request),at=new Date().toISOString(),output=comparisonToMarkdown(captured.owner,captured.snapshot,captured.evidence,captured.canvasRevision,at),fingerprint=digest(encode(captured));
+   const chosen=await choose({viewId:request.viewId,canvasRevision:captured.canvasRevision,storeRevision:captured.snapshot.revision});if(chosen===null)return{status:'cancelled'};
+   if(typeof chosen!=='string'||!path.isAbsolute(chosen)||chosen.includes('\0'))throw Error('INVALID_EXPORT_PATH');let file=path.resolve(path.extname(chosen)?chosen:chosen+'.md');if(path.extname(file).toLowerCase()!=='.md')throw Error('COMPARISON_REQUIRES_MARKDOWN');file=await checkedExportTarget(this.vault.root,file);
+   let latest;try{latest=await this.capture(request);}catch{throw Error('COMPARISON_CHANGED_DURING_EXPORT');}if(digest(encode(latest))!==fingerprint)throw Error('COMPARISON_CHANGED_DURING_EXPORT');
+   const bytes=Buffer.from(output.markdown,'utf8');temporary=path.join(path.dirname(file),'.paperbus-comparison-'+randomUUID()+'.tmp');const handle=await open(temporary,'wx');try{await handle.writeFile(bytes);await handle.sync();}finally{await handle.close();}await publishExportFile(temporary,file);await verifyExportFile(file,bytes.length,digest(bytes));return{status:'saved',file_path:file,bytes:bytes.length,sha256:digest(bytes),canvas_revision:captured.canvasRevision,store_revision:captured.snapshot.revision,paper_version_ids:output.paperVersionIds,losses:output.losses};
+  }catch(e){const code=(e as NodeJS.ErrnoException).code??(e as Error).message??'COMPARISON_EXPORT_FAILED';return{status:'error',code,message:code==='EEXIST'?'目标文件已存在，未覆盖；请选择新文件名。':code==='COMPARISON_CHANGED_DURING_EXPORT'?'选择文件期间比较记录已变化，请核对后重新导出。':'比较材料导出尚未确认，请核对所选目标文件、已保存布局和来源，再选择资料库以外的新Markdown文件重试；原内容和草稿保持。'};}
+  finally{await cleanupExportTemporary(temporary);this.busy=false;}
+ }
+}

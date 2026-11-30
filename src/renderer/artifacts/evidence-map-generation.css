@@ -1,0 +1,9 @@
+.evidence-map-generator .evidence-map-selection {display:grid;gap:8px;max-height:300px;overflow:auto;margin:12px 0;padding:2px;}
+.evidence-map-generator .evidence-map-option {display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid #dce4ef;border-radius:9px;background:#f8faff;cursor:pointer;}
+.evidence-map-generator .evidence-map-option:has(input:checked) {border-color:#6b92ce;background:#eef4ff;}
+.evidence-map-generator .evidence-map-option input {flex:0 0 auto;width:15px;min-height:15px;height:15px;margin:3px 0;accent-color:#416cb1;}
+.evidence-map-generator .evidence-map-option>span {display:grid;min-width:0;gap:5px;}
+.evidence-map-generator .evidence-map-option strong {font-size:11px;color:#54709b;font-weight:600;}
+.evidence-map-generator .evidence-map-option span span {font-size:12px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;max-height:110px;overflow:auto;}
+.evidence-map-generator .evidence-map-generate {width:100%;margin:9px 0;background:#edf3fe;border-color:#c6d6ef;color:#31578f;font-weight:600;}
+.evidence-map-generator button:focus-visible,.evidence-map-generator input:focus-visible {outline:2px solid #416cb1;outline-offset:2px;}

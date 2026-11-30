@@ -1,0 +1,23 @@
+.wb-canvas-empty-content{position:absolute;inset:64px 20px 88px;z-index:7;display:grid;place-items:center;pointer-events:none;min-height:0}
+.wb-workspace-welcome{box-sizing:border-box;pointer-events:auto;width:min(560px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:22px;border:1px solid var(--pb-border,#dce3ed);border-radius:12px;background:var(--pb-surface,#fff);box-shadow:0 8px 30px #2634480b;color:var(--pb-text,#263448);font-size:14px;line-height:1.6}
+.wb-workspace-welcome header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.wb-workspace-welcome h2{font-size:21px;line-height:1.35;margin:4px 0 10px}
+.wb-workspace-welcome small{color:var(--pb-text-secondary,#64748b);font-size:12px}
+.wb-workspace-welcome>p{margin:0 0 14px;color:var(--pb-text-secondary,#64748b)}
+.wb-workspace-welcome button{font:inherit;cursor:pointer;min-height:34px;padding:6px 10px;border:1px solid var(--pb-border,#cad4e3);border-radius:6px;color:inherit;background:var(--pb-surface,#fff)}
+.wb-workspace-welcome button:disabled{opacity:.55;cursor:default}
+.wb-workspace-welcome button:focus-visible{outline:2px solid #526bd4;outline-offset:2px}
+.wb-workspace-welcome .wb-welcome-dismiss{min-height:28px;padding:4px;display:grid;place-items:center}
+.wb-welcome-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:9px}
+.wb-welcome-actions button{display:flex;gap:8px;align-items:center;justify-content:center}
+.wb-workspace-welcome .wb-welcome-primary{background:#4d64c7;border-color:#4d64c7;color:#fff}
+.wb-welcome-secondary{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.wb-welcome-secondary button{font-size:12px}
+.wb-object-guide{display:grid;gap:10px;margin:16px 0;padding:14px 0;border-top:1px solid var(--pb-border,#dce3ed);border-bottom:1px solid var(--pb-border,#dce3ed)}
+.wb-object-guide>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}
+.wb-object-guide dt{font-weight:650}
+.wb-object-guide dd{margin:0;color:var(--pb-text-secondary,#64748b);overflow-wrap:anywhere}
+.wb-extra-tools{margin:12px 0;padding:10px 0;border-top:1px solid var(--pb-border,#dce3ed);border-bottom:1px solid var(--pb-border,#dce3ed)}
+.wb-extra-tools>summary{cursor:pointer;font-size:13px}
+.wb-extra-tools>summary small{display:block;margin:5px 0 10px;font-size:11px;color:var(--pb-text-secondary,#64748b);line-height:1.5}
+.wb-extra-tools .wb-tool-grid[hidden]{display:none}

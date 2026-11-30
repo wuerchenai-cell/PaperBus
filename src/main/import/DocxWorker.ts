@@ -1,0 +1,2 @@
+import{parentPort,workerData}from'node:worker_threads';import{parseDocx}from'./DocxParser';
+if(parentPort){const port=parentPort;(async()=>{try{if(!workerData||Object.keys(workerData).some(k=>k!=='bytes')||!(workerData.bytes instanceof Uint8Array))throw Error('INVALID_DOCX_SOURCE');port.postMessage({status:'parsed',result:await parseDocx(Buffer.from(workerData.bytes))});}catch(e){port.postMessage({status:'error',code:(e as{code?:string}).code??'DOCX_CONVERSION_FAILED'});}finally{port.close();}})();}

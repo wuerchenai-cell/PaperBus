@@ -1,0 +1,6 @@
+.pb-source-open-notice {
+ flex: 1 0 100%;
+ max-width: 100%;
+ overflow-wrap: anywhere;
+ line-height: 1.45;
+}

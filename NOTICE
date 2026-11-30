@@ -1,0 +1,8 @@
+PaperBus
+Copyright 2026 the PaperBus contributors
+
+PaperBus project code is licensed under the Apache License, Version 2.0.
+Third-party components retain their respective licenses and copyright notices.
+See THIRD_PARTY_NOTICES.txt and the notices in src/renderer/vendor/dagre.
+The separate offline formula recognition model weights and Python runtime are
+not distributed in this source repository.

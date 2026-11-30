@@ -1,0 +1,190 @@
+/* UI-04 BrowserPanel Enterprise Styling with --pb-* tokens */
+.browser-panel-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--pb-bg, #f8fafc);
+  color: var(--pb-text, #0f172a);
+  font-family: var(--pb-font-ui, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif);
+}
+
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-2, 8px);
+  padding: 0 var(--pb-space-3, 12px);
+  height: 40px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--pb-border, #dce3ed);
+  background-color: var(--pb-surface, #ffffff);
+  box-sizing: border-box;
+}
+
+.browser-nav-group {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-1, 4px);
+}
+
+.browser-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--pb-border, #dce3ed);
+  border-radius: var(--pb-radius-sm, 6px);
+  background-color: var(--pb-surface, #ffffff);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--pb-text-secondary, #334155);
+  transition: all 0.15s ease;
+}
+
+.browser-nav-btn:hover:not(:disabled) {
+  background-color: var(--pb-surface-hover, #eff6ff);
+  border-color: var(--pb-primary, #1d4ed8);
+  color: var(--pb-primary, #1d4ed8);
+}
+
+.browser-nav-btn:active:not(:disabled) {
+  background-color: var(--pb-surface-active, #dbeafe);
+}
+
+.browser-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.browser-url-form {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--pb-space-2, 8px);
+  min-width: 0;
+}
+
+.browser-url-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 var(--pb-space-2, 8px);
+  border: 1px solid var(--pb-border, #dce3ed);
+  border-radius: var(--pb-radius-sm, 6px);
+  font-size: 13px;
+  outline: none;
+  background-color: var(--pb-bg, #f8fafc);
+  color: var(--pb-text, #0f172a);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.browser-url-input:focus {
+  border-color: var(--pb-focus, #1d4ed8);
+  background-color: var(--pb-surface, #ffffff);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+}
+
+.browser-go-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 var(--pb-space-3, 12px);
+  border: 1px solid var(--pb-border, #dce3ed);
+  border-radius: var(--pb-radius-sm, 6px);
+  background-color: var(--pb-surface, #ffffff);
+  color: var(--pb-text, #0f172a);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.browser-go-btn:hover {
+  background-color: var(--pb-surface-hover, #eff6ff);
+  border-color: var(--pb-primary, #1d4ed8);
+  color: var(--pb-primary, #1d4ed8);
+}
+
+.browser-status-group {
+  display: flex;
+  align-items: center;
+}
+
+.browser-status-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--pb-radius-sm, 6px);
+  background-color: var(--pb-surface-hover, #eff6ff);
+  color: var(--pb-primary, #1d4ed8);
+  font-weight: 500;
+}
+
+.browser-status-badge.loading {
+  background-color: var(--pb-surface-active, #dbeafe);
+  color: var(--pb-primary, #1d4ed8);
+}
+
+.browser-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--pb-space-3, 12px);
+  background-color: var(--pb-error-bg, #fef2f2);
+  border-bottom: 1px solid var(--pb-border, #fecaca);
+  color: var(--pb-error, #991b1b);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.browser-error-message {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-retry-btn {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 2px 8px;
+  border: 1px solid var(--pb-error, #991b1b);
+  border-radius: var(--pb-radius-sm, 6px);
+  background: transparent;
+  color: var(--pb-error, #991b1b);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.browser-retry-btn:hover {
+  background-color: rgba(153, 27, 27, 0.08);
+}
+
+.browser-viewport-slot {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: var(--pb-bg, #f1f5f9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pb-text-muted, #64748b);
+  font-size: 13px;
+  user-select: none;
+  outline: none;
+}
+
+.browser-slot-hint {
+  padding: var(--pb-space-2, 8px) var(--pb-space-4, 16px);
+  border: 1px dashed var(--pb-border, #cbd5e1);
+  border-radius: var(--pb-radius, 10px);
+  background-color: var(--pb-surface, #ffffff);
+  color: var(--pb-text-muted, #64748b);
+}

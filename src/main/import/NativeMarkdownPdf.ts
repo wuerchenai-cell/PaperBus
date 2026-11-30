@@ -1,0 +1,3 @@
+import type{BrowserWindow}from'electron';import type{TextPrintInput}from'./TextDocumentAdapter';import{parseMarkdownInWorker}from'./MarkdownWorkerClient';import{markdownDocumentHtml}from'./MarkdownDocumentAdapter';import{printPrivateDocument}from'./PrivateDocumentPrinter';
+import{StoreError}from'../store/storage-io';
+export async function renderMarkdownPdf(input:TextPrintInput,owner?:BrowserWindow):Promise<Buffer>{const parsed=await parseMarkdownInWorker(input.text);if(owner?.isDestroyed())throw new StoreError('TEXT_PRINT_OWNER_CLOSED');return printPrivateDocument(markdownDocumentHtml(parsed,input.title),owner);}

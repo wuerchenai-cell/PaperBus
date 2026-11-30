@@ -1,0 +1,10 @@
+import {useEffect,useRef,useSyncExternalStore} from 'react';
+import type {AnnotationRecord} from '../../shared/annotation-api';
+import type {ResourceLifecycleSession} from '../resources/ResourceLifecycleSession';
+import {ResourceLifecycleControls} from '../resources/ResourceLifecycleControls';
+export function AnnotationRecycleDialog({entry,session,onClose,onApplied}:{entry:AnnotationRecord;session:ResourceLifecycleSession;onClose:()=>void;onApplied:()=>Promise<void>}){
+ const state=useSyncExternalStore(session.subscribe,session.getSnapshot,session.getSnapshot),dialog=useRef<HTMLElement>(null),locked=['preparing','submitting','uncertain'].includes(state.phase)||session.leaving;
+ const close=()=>{if(!locked&&session.reset())onClose();};
+ useEffect(()=>{const prior=document.activeElement;dialog.current?.querySelector<HTMLElement>('button')?.focus();return()=>{if(prior instanceof HTMLElement&&prior.isConnected)prior.focus({preventScroll:true});};},[]);
+ return <div className="pb-agent-backdrop"><section ref={dialog} role="dialog" aria-modal="true" aria-label="回收个人批注" className="pb-agent-dialog" onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}if(e.key==='Tab'){const list=[...e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),a[href],textarea')],first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}}}><header><h2>回收个人批注</h2><button type="button" disabled={locked} onClick={close}>返回批注</button></header><div style={{padding:16,overflow:'auto',maxHeight:'65vh'}}><p>只回收这条个人批注，原文和来源摘录保持。可从回收站恢复，也可按 Ctrl+Z 撤销。</p><blockquote>{entry.body_text||entry.anchor.quote||'框选批注'}</blockquote><ResourceLifecycleControls resource={{id:entry.id,type:'annotation',title:entry.body_text.slice(0,80)||entry.anchor.quote.slice(0,80)||'个人批注',revision:entry.revision,lifecycle:entry.lifecycle}} session={session} onApplied={onApplied}/></div></section></div>;
+}

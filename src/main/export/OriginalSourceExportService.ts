@@ -1,0 +1,13 @@
+import {publishExportFile} from './publish-export-file';
+import {checkedExportTarget} from './export-target';
+import {cleanupExportTemporary,verifyExportFile} from './export-file-io';
+import{open}from'node:fs/promises';import path from'node:path';import{randomUUID}from'node:crypto';import{OriginalSourceRequestSchema,type OriginalSourceExportResult}from'../../shared/source-api';import{assertJson}from'../../shared/workspace';import type{WorkspaceService}from'../workspace/WorkspaceService';
+export class OriginalSourceExportService{
+ private busy=false;constructor(private readonly root:string,private readonly workspace:Pick<WorkspaceService,'originalSource'>){}
+ async export(raw:unknown,choose:(input:{fileName:string;sha256:string})=>Promise<string|null>):Promise<OriginalSourceExportResult>{
+  if(this.busy)return{status:'error',code:'EXPORT_BUSY',message:'已有另存窗口，请先完成或取消。'};this.busy=true;let temporary='';
+  try{assertJson(raw);const request=OriginalSourceRequestSchema.parse(raw),original=await this.workspace.originalSource(request),chosen=await choose({fileName:original.fileName,sha256:original.sha256});if(chosen===null)return{status:'cancelled'};if(typeof chosen!=='string'||!path.isAbsolute(chosen)||chosen.includes('\0'))throw Error('INVALID_EXPORT_PATH');const extension=path.extname(original.fileName).toLowerCase(),selectedFile=path.resolve(path.extname(chosen)?chosen:chosen+extension),targetExtension=path.extname(selectedFile).toLowerCase();if(targetExtension!==extension&&![['.jpg','.jpeg'],['.md','.markdown']].some(group=>group.includes(targetExtension)&&group.includes(extension)))throw Error('SOURCE_EXTENSION_MISMATCH');const file=await checkedExportTarget(this.root,selectedFile);
+   const current=await this.workspace.originalSource(request);if(!current.bytes.equals(original.bytes))throw Error('SOURCE_CHANGED_DURING_EXPORT');temporary=path.join(path.dirname(file),'.paperbus-source-export-'+randomUUID()+'.tmp');const handle=await open(temporary,'wx');try{await handle.writeFile(current.bytes);await handle.sync();}finally{await handle.close();}await publishExportFile(temporary,file);await verifyExportFile(file,current.bytes.length,current.sha256);return{status:'saved',file_path:file,bytes:current.bytes.length,sha256:current.sha256};
+  }catch(error){const code=(error as NodeJS.ErrnoException).code??String((error as Error).message??'EXPORT_FAILED');return{status:'error',code,message:code==='EEXIST'?'目标文件已存在，请选择新文件名，原文件未覆盖。':code==='SOURCE_EXTENSION_MISMATCH'?'请保留原件的文件格式后另存。':'原件另存尚未确认，请核对所选目标文件，再选择资料库以外的新文件名重试；资料库和原文件保持。'};}finally{await cleanupExportTemporary(temporary);this.busy=false;}
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-03T15:47:02.638Z",
+  "name": "@dagrejs/dagre",
+  "version": "1.1.8",
+  "license": "MIT",
+  "repository": "https://github.com/dagrejs/dagre",
+  "gitHead": "7e4d15f191678f7f05f3c86d9071a193230e7e00",
+  "tarball": "https://registry.npmjs.org/@dagrejs/dagre/-/dagre-1.1.8.tgz",
+  "integrity": "sha512-5SEDlndt4W/LaVzPYJW+bSmSEZc9EzTf8rJ20WCKvjS5EAZAN0b+x0Yww7VMT4R3Wootkg+X9bUfUxazYw6Blw==",
+  "tar_sha256": "95b56294d94103472b60a06014e484972be4dd528b0d3b18ed2b6ba3d7921274",
+  "bundled_dependency": {
+    "name": "@dagrejs/graphlib",
+    "version": "2.2.4",
+    "license": "MIT"
+  },
+  "source": {
+    "path": "assets/vendor/dagre-1.1.8.cjs",
+    "sha256": "c35b8d6f410ce7bdd302fc00cad27331184e52b2e738609e55ae3bbb4fb4849f",
+    "bytes": 97200
+  },
+  "derivation": {
+    "tool": "rolldown",
+    "version": "1.2.14",
+    "format": "esm",
+    "platform": "browser",
+    "minify": true,
+    "install_scripts": false
+  },
+  "output": {
+    "path": "src/renderer/vendor/dagre/dagre.js",
+    "sha256": "689023ba0cfce216a2426b87def36a6080f898ce9d56a5e3acd04fd5ea3accae",
+    "bytes": 44344
+  },
+  "notices": {
+    "dagre": "6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015",
+    "graphlib": "6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015"
+  }
+}

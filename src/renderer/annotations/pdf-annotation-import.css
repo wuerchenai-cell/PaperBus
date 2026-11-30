@@ -1,0 +1,16 @@
+.pb-pdf-import-dialog{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+.pb-pdf-import-dialog>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pb-pdf-import-dialog h2,.pb-pdf-import-dialog p{margin:0;overflow-wrap:anywhere}
+.pb-pdf-import-dialog header p,.pb-pdf-import-summary,.pb-pdf-import-dialog small{color:#526174;font-size:13px}
+.pb-pdf-import-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pb-pdf-import-actions details{flex-basis:100%;font-size:13px;color:#526174}
+.pb-pdf-import-status{padding:10px 12px;border-radius:8px;background:#edf4fb;font-size:14px}
+.pb-pdf-import-status[role=alert]{background:#fff3df;color:#6c460e}
+.pb-pdf-import-list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0;display:grid;gap:10px}
+.pb-pdf-import-list>li{border:1px solid #dce3ed;border-radius:10px;padding:12px;display:grid;gap:8px}
+.pb-pdf-import-check{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.pb-pdf-import-check>span{font-size:12px;color:#526174;margin-left:auto}
+.pb-pdf-import-comment{white-space:pre-wrap;font-size:15px;line-height:1.65}
+.pb-pdf-import-dialog nav{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;flex-wrap:wrap}
+.pb-pdf-import-dialog footer{border-top:1px solid #e3e8f0;padding-top:12px}
+@media(max-width:560px){.pb-pdf-import-dialog{width:calc(100vw - 16px);max-height:calc(100vh - 16px);padding:12px}.pb-pdf-import-check>span{margin-left:24px}}

@@ -1,0 +1,27 @@
+.wb-quality{border:1px solid #e5decf;border-radius:8px;background:#fbf9f3;margin:8px 12px}
+.wb-quality summary{cursor:pointer;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;color:#5d574d;font-size:12px}
+.wb-quality summary small{color:#8a8378;font-size:10px}
+.wb-quality-body{padding:4px 10px 10px}
+.wb-quality-source{margin:2px 0;color:#6f6a61;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-quality-hint{margin:4px 0 8px;color:#8a8378;font-size:10.5px;line-height:1.5}
+.wb-quality fieldset{border:1px solid #e8e2d6;border-radius:6px;padding:8px;margin:0 0 8px}
+.wb-quality-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wb-quality-field{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0}
+.wb-quality-field>span{width:100%;color:#5d574d;font-size:11px}
+.wb-quality-field label{display:flex;align-items:center;gap:3px;font-size:11.5px;color:#4a453d}
+.wb-quality-notes{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#5d574d;margin:6px 0}
+.wb-quality-notes textarea,.wb-quality-notes input{border:1px solid #d8d0c0;border-radius:5px;padding:4px 6px;font-size:12px;background:#fff}
+.wb-quality-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.wb-quality-actions button{flex:1 1 100%;min-width:0;min-height:32px;white-space:normal;word-break:normal;line-height:1.45;border:1px solid #47506b;background:#47506b;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px}
+.wb-quality-actions button:last-child{background:#fff;color:#47506b}
+.wb-quality-actions button:disabled{opacity:.5;cursor:default}
+.wb-quality-conflict{border:1px solid #e4c9a8;background:#fdf6ea;border-radius:6px;padding:8px;margin:6px 0;font-size:11.5px}
+.wb-quality-conflict p{margin:4px 0}
+.wb-quality-conflict button{border:1px solid #b78c4f;background:#fff;color:#7a5a26;border-radius:5px;padding:3px 10px;cursor:pointer}
+.wb-quality-history{margin:6px 0;font-size:11px}
+.wb-quality-history summary{color:#5d574d;padding:4px 0}
+.wb-quality-history ol{margin:4px 0 0;padding-left:18px}
+.wb-quality-history li{margin:6px 0;color:#6f6a61;line-height:1.5}
+.wb-quality-history button{border:1px solid #d8d0c0;background:#faf7f0;border-radius:5px;padding:2px 8px;cursor:pointer;font-size:10.5px;color:#4a453d}
+.wb-quality-status{color:#2f6b46;font-size:11px;margin:4px 0 0;min-height:14px}
+.wb-quality-error{color:#a33;background:#fdf0ef;border-radius:6px;padding:6px 8px;font-size:11.5px}

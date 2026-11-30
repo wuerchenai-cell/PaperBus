@@ -1,0 +1,8 @@
+import {it,expect,vi,afterEach} from 'vitest';import {readFile} from 'node:fs/promises';
+const captured=vi.hoisted(()=>({api:null as any,calls:[]as any[]}));vi.mock('electron',()=>({contextBridge:{exposeInMainWorld:(name:string,api:any)=>{if(name==='paperbusWorkspace')captured.api=api;}},ipcRenderer:{on:()=>{},invoke:async(...args:any[])=>{captured.calls.push(args);return{};}},webUtils:{getPathForFile:()=>''}}));
+afterEach(()=>{captured.api=null;captured.calls=[];vi.resetModules();});
+it('uses only fixed recovery export/restore routes and keeps the main sender/arity and cleanup contract',async()=>{
+ await import('../src/preload/bridge');const exp={expectedCommitId:'c_'+'a'.repeat(32),confirmed:true},restore={export_id:'b'.repeat(32)};await captured.api.exportVerifiedRecovery(exp);await captured.api.restoreVerifiedRecovery(restore);await captured.api.exportPartialRecovery();
+ expect(captured.calls).toEqual([['workspace:export-verified-recovery',exp],['workspace:restore-verified-recovery',restore],['workspace:export-partial-recovery']]);for(const name of ['invoke','readFile','writeFile'])expect(captured.api[name]).toBeUndefined();
+ const source=await readFile('src/main/application.ts','utf8');expect(source).toContain("handle('workspace:export-verified-recovery',1,raw=>packages.exportVerifiedRecovery(raw))");expect(source).toContain("handle('workspace:restore-verified-recovery',1,raw=>packages.restoreVerifiedRecovery(raw))");expect(source).toContain("handle('workspace:export-partial-recovery',0,");expect(source).toContain("['export-verified-recovery','restore-verified-recovery'");
+});

@@ -1,0 +1,13 @@
+import{useSyncExternalStore}from'react';import type{PaperAsset}from'../../shared/workspace-api';import type{AiAdoptResult}from'../../shared/ai-reading-api';import{AiReadingSession}from'./AiReadingSession';import'./ai-reading.css';
+type Saved=Extract<AiAdoptResult,{status:'adopted'|'already_adopted'}>;
+export function AiReadingPanel({paper,session,onAdopted}:{paper:PaperAsset|null;session:AiReadingSession;onAdopted:(r:Saved)=>Promise<void>}){
+ useSyncExternalStore(session.subscribe,session.getSnapshot,session.getSnapshot);if(!paper)return null;const source={paperVersionId:paper.paperVersionId,assetSha256:paper.sha256},entry=session.entry(source),locked=session.busy||session.leaving||!session.prepareLeave(),candidate=entry.candidate;
+ return <details className="pb-ai-reading" data-testid={'ai-reading-'+paper.paperVersionId}><summary>AI 阅读助手</summary><div className="pb-ai-reading-body"><p className="pb-ai-source">{paper.fileName}</p><p className="pb-ai-caption">导出任务 → 外部 AI 处理 → 结果预览 → 保存独立成果</p>
+ <label>阅读任务<select aria-label="AI 阅读任务" value={entry.kind} disabled={locked} onChange={e=>session.update(source,{kind:e.target.value as'skim'|'deep'})}><option value="skim">粗读</option><option value="deep">细读</option></select></label>
+ <label>关注问题<textarea aria-label="AI 关注问题" maxLength={5000} rows={3} placeholder="例如：方法解决了什么问题，结论有哪些边界？" value={entry.instruction} disabled={locked} onChange={e=>session.update(source,{instruction:e.target.value})}/></label>
+ <div className="pb-ai-actions"><button disabled={locked} onClick={()=>void session.export(source)}>导出 AI 阅读任务</button><button disabled={locked} onClick={()=>void session.preview(source)}>选择 AI 结果预览</button></div>
+ {entry.directory&&<p className="pb-ai-path" aria-label="AI 任务导出目录">{entry.directory}</p>}
+ <p className="pb-ai-caption">文件留在本机；不会自动发送或调用模型。模型返回内容需你核对。未采用预览只在当前窗口保留，原 JSON 文件保持。</p>
+ {candidate&&<section className="pb-ai-candidate" aria-label="AI 候选预览"><strong className="pb-ai-badge">AI 候选 · 未核验</strong><h4>{candidate.title}</h4><p>{candidate.kind==='skim'?'粗读':'细读'} · {candidate.evidence.length} 条来源引用</p><pre>{candidate.body}</pre><ul>{candidate.evidence.map(e=><li key={e.id}>文件第 {e.pageIndex+1} 页 · {e.quote||'区域摘录'}</li>)}</ul><button disabled={session.busy||session.leaving||Boolean(entry.adopted&&!entry.unconfirmed)} onClick={()=>void session.adopt(source,onAdopted)}>{entry.unconfirmed?'重试确认原候选':'保存为独立'+(candidate.kind==='skim'?'粗读':'细读')+'成果'}</button></section>}
+ {entry.notice&&<p role="status" className="pb-ai-notice">{entry.notice}</p>}<button className="pb-ai-reset" disabled={locked} onClick={()=>session.reset(source)}>开始新任务</button></div></details>;
+}

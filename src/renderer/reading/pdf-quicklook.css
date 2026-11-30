@@ -1,0 +1,18 @@
+.pdf-quicklook{height:100%;overflow:auto;overscroll-behavior:contain;padding:0 18px 18px;background:var(--pb-surface,#fff);color:var(--pb-text,#263448);font-size:14px;line-height:1.7}
+.pdf-quicklook>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;background:var(--pb-surface,#fff);border-bottom:1px solid var(--pb-border,#dce3ed)}
+.pdf-quicklook button{font:inherit;border:1px solid var(--pb-border,#cad4e3);border-radius:5px;background:var(--pb-surface,#fff);color:inherit;min-height:32px;padding:3px 8px;cursor:pointer}
+.pdf-quicklook :focus-visible{outline:2px solid #547fd6;outline-offset:2px}
+.pdf-quicklook-context,.pdf-quicklook small{color:var(--pb-text-secondary,#64748b);font-size:12px}
+.pdf-quicklook article{margin:14px 0;padding:12px;border:1px solid var(--pb-border,#dce3ed);border-radius:7px}
+.pdf-quicklook h3{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px;margin:0 0 8px}
+.pdf-quicklook>section{border-top:1px solid var(--pb-border,#dce3ed);margin-top:18px;padding-top:12px}
+.pdf-quicklook h2{font-size:15px;margin:0 0 8px}
+.pdf-quicklook article p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.pdf-quicklook summary{cursor:pointer;font-weight:600}
+
+.pdf-quicklook .pdf-quicklook-title{margin:12px 0 4px;overflow-wrap:anywhere;font-size:17px}
+.pdf-quicklook>.pdf-quicklook-decision{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0;border:0;border-radius:6px;padding:8px;background:#f3f6fa}
+.pdf-quicklook-decision label{display:flex;align-items:center;gap:7px;font-size:13px}
+.pdf-quicklook-decision select{font:inherit;min-height:32px;max-width:100%}
+.pdf-quicklook-decision p{flex-basis:100%;margin:0}
+.pdf-quicklook-questions{margin:8px 0}

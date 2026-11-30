@@ -1,0 +1,5 @@
+/** Deterministic embedded resource build. Run after changing assets/agent-guide.
+ * Node is a developer build dependency; exported Agent tasks do not require it.
+ */
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),root=path.resolve(__dirname,'..'),dir=path.join(root,'assets/agent-guide/paperbus-reading'),files={};
+function scan(at){for(const e of fs.readdirSync(at,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){if(e.isSymbolicLink())throw Error('GUIDE_LINK_NOT_ALLOWED');const f=path.join(at,e.name);if(e.isDirectory())scan(f);else{const b=fs.readFileSync(f);files[path.relative(dir,f).replaceAll('\\','/')]=new TextDecoder('utf-8',{fatal:true}).decode(b);}}}scan(dir);if(!files['SKILL.md'])throw Error('GUIDE_MISSING');const fingerprints=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,crypto.createHash('sha256').update(v).digest('hex')]));fs.writeFileSync(path.join(root,'src/shared/agent-guide-content.json'),JSON.stringify({version:1,files,fingerprints},null,2)+'\n');console.log(Object.keys(files).length+' guide assets embedded.');

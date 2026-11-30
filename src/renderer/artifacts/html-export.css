@@ -1,0 +1,5 @@
+.html-shelf-row>div:first-child{min-width:0;flex:1}
+.html-shelf-row strong,.html-shelf-row span{overflow-wrap:anywhere}
+.html-shelf-row-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+
+.html-shelf-row time{display:block;font-size:10px;line-height:1.6;color:#7b8ca3;overflow-wrap:anywhere}

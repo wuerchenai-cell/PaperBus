@@ -1,0 +1,18 @@
+import {publishExportFile} from './publish-export-file';
+import {checkedExportTarget} from './export-target';
+import {cleanupExportTemporary,verifyExportFile} from './export-file-io';
+import{open}from'node:fs/promises';import path from'node:path';import{randomUUID}from'node:crypto';import{ExportHtmlSchema,type ExportHtmlResult,type ExportHtmlRequest}from'../../shared/html-export-api';import{assertJson}from'../../shared/workspace';import{digest,encode}from'../store/storage-io';import{checkedHtmlRecord,type PaperHtmlStore}from'../workspace/PaperHtmlStore';
+type Source=Pick<PaperHtmlStore,'readContent'>;
+export function htmlExportFileName(title:string){let name=title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_').replace(/[ .]+$/g,'').replace(/\.html?$/i,'').slice(0,120).replace(/[ .]+$/g,'');if(!name)name='PaperBus阅读快照';if(/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(name))name='PaperBus-'+name;return name+'.html';}
+export class HtmlExportService{
+ private busy=false;constructor(private readonly root:string,private readonly source:Source){}
+ private async capture(r:ExportHtmlRequest){const value=await this.source.readContent({paperVersionId:r.paperVersionId,assetSha256:r.assetSha256,htmlId:r.htmlId});if(!('content_utf8'in value))throw Error(value.code);const record=checkedHtmlRecord(value);if(record.lifecycle!=='active'||record.id!==r.htmlId||record.paper_version_id!==r.paperVersionId||record.asset_sha256!==r.assetSha256)throw Error('HTML_EXPORT_SOURCE_MISMATCH');if(record.revision!==r.expectedHtmlRevision)throw Error('HTML_EXPORT_REVISION_CHANGED');return record;}
+ async export(raw:unknown,choose:(info:{fileName:string;htmlId:string;revision:number;sha256:string})=>Promise<string|null>):Promise<ExportHtmlResult>{
+  if(this.busy)return{status:'error',code:'HTML_EXPORT_BUSY',message:'已有HTML另存窗口，请先完成或取消。'};this.busy=true;let temporary='';
+  try{assertJson(raw);const request=ExportHtmlSchema.parse(raw),record=await this.capture(request),fingerprint=digest(encode(record));const chosen=await choose({fileName:htmlExportFileName(record.title),htmlId:record.id,revision:record.revision,sha256:record.content_sha256});if(chosen===null)return{status:'cancelled'};
+   if(typeof chosen!=='string'||!path.isAbsolute(chosen)||chosen.includes('\0')||/^[\\/]{2}/.test(chosen))throw Error('INVALID_EXPORT_PATH');let file=path.resolve(path.extname(chosen)?chosen:chosen+'.html');if(!['.html','.htm'].includes(path.extname(file).toLowerCase()))throw Error('HTML_EXPORT_EXTENSION');file=await checkedExportTarget(this.root,file);
+   let current;try{current=await this.capture(request);}catch{throw Error('HTML_CHANGED_DURING_EXPORT');}if(digest(encode(current))!==fingerprint)throw Error('HTML_CHANGED_DURING_EXPORT');const bytes=Buffer.from(current.content_utf8,'utf8');temporary=path.join(path.dirname(file),'.paperbus-html-export-'+randomUUID()+'.tmp');const handle=await open(temporary,'wx');try{await handle.writeFile(bytes);await handle.sync();}finally{await handle.close();}await publishExportFile(temporary,file);await verifyExportFile(file,bytes.length,current.content_sha256);return{status:'saved',file_path:file,bytes:bytes.length,sha256:current.content_sha256,html_id:current.id,html_revision:current.revision,paper_version_id:current.paper_version_id,asset_sha256:current.asset_sha256};
+  }catch(error){const code=String((error as NodeJS.ErrnoException).code??(error as Error).message??'HTML_EXPORT_FAILED');return{status:'error',code,message:code==='EEXIST'?'目标文件已存在，未覆盖；请选择新文件名。':code==='HTML_CHANGED_DURING_EXPORT'||code==='HTML_EXPORT_REVISION_CHANGED'?'HTML成果修订已变化，原文件和旧快照保留；请刷新核对后重新另存。':'HTML另存尚未确认。请核对目标文件，再选择资料库以外的普通本地文件夹和新HTML文件名重试；原成果保持。'};}
+  finally{await cleanupExportTemporary(temporary);this.busy=false;}
+ }
+}
